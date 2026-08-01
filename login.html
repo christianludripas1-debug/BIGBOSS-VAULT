@@ -1,106 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DOXBOSS - Login</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
-}
-
-body{
-    background:#000;
-    color:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
-
-.container{
-    width:90%;
-    max-width:350px;
-    text-align:center;
-}
-
-h1{
-    font-size:45px;
-    letter-spacing:3px;
-    margin-bottom:10px;
-}
-
-p{
-    color:#aaa;
-    margin-bottom:30px;
-    letter-spacing:2px;
-}
-
-input{
-    width:100%;
-    padding:15px;
-    margin:10px 0;
-    background:#111;
-    color:#fff;
-    border:2px solid #fff;
-    border-radius:8px;
-    font-size:16px;
-    outline:none;
-}
-
-button{
-    width:100%;
-    padding:15px;
-    margin-top:20px;
-    background:#fff;
-    color:#000;
-    border:none;
-    border-radius:8px;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.3s;
-}
-
-button:hover{
-    background:#ddd;
-}
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIGBOSS DOXWEB - Login</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="login-box">
+        <h1>BIGBOSS DOXWEB</h1>
+        <p>LOGIN</p>
 
-<div class="container">
+        <input type="text" id="id" placeholder="ID" autocomplete="off">
+        <input type="password" id="password" placeholder="PASSWORD">
 
-<h1>DOXBOSS</h1>
-<p>LOGIN</p>
+        <button onclick="login()">LOGIN</button>
+        <p class="error" id="error">Wrong ID or Password</p>
+    </div>
 
-<input type="text" id="id" placeholder="ID">
+    <script>
+        function login() {
+            const id = document.getElementById("id").value.trim();
+            const password = document.getElementById("password").value;
 
-<input type="password" id="password" placeholder="PASSWORD">
+            if (id === "20117" && password === "BIGBOSS") {
+                window.location.href = "dashboard.html";
+            } else {
+                document.getElementById("error").style.display = "block";
+            }
+        }
 
-<button onclick="login()">LOGIN</button>
-
-</div>
-
-<script>
-function login(){
-
-const id=document.getElementById("id").value;
-const password=document.getElementById("password").value;
-
-if(id==="20117" && password==="BIGBOSS"){
-    window.location.href="dashboard.html";
-}else{
-    alert("Wrong ID or Password");
-}
-
-}
-</script>
-
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") login();
+        });
+    </script>
 </body>
 </html>
