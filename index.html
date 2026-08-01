@@ -3,28 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BIGBOSS DOXWEB</title>
+<title>BIGBOSS VAULT</title>
 
-<link rel="stylesheet" href="style.css">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:58px;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+p{
+    color:#bbb;
+    font-size:22px;
+    margin-bottom:40px;
+}
+
+.access{
+    padding:15px 70px;
+    background:transparent;
+    color:#fff;
+    border:2px solid #fff;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.access:hover{
+    background:#fff;
+    color:#000;
+}
+
+footer{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    color:#666;
+}
+</style>
 
 </head>
 <body>
 
 <div class="container">
+    <h1>BIGBOSS VAULT</h1>
+    <p>WELCOME</p>
 
-<h1>BIGBOSS DOXWEB</h1>
-
-<p>WELCOME TO DOXBOSS</p>
-
-<a href="login.html">
-<button class="access">ACCESS</button>
-</a>
-
+    <button class="access" onclick="accessVault()">ACCESS</button>
 </div>
 
-<footer>
-© 2026 BIGBOSS DOXWEB
-</footer>
+<footer>© 2026 BIGBOSS VAULT</footer>
+
+<script>
+function accessVault(){
+    window.location.href="login.html";
+}
+</script>
 
 </body>
 </html>
